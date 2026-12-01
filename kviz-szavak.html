@@ -26,7 +26,7 @@ const prepare=g=>{if(g.q)return g;const ty=Math.random()*3|0;
  let pool=GLOSS.filter(x=>x.t==g.t&&x.id!=g.id);if(pool.length<3)pool=GLOSS.filter(x=>x.id!=g.id);
  const d=shuf(pool).slice(0,3);const key=ty==0?'hu':'en';
  const q=ty==0?`What is the Hungarian for <b>“${g.en}”</b>?`:ty==1?`What is the English for <b>„${g.hu}”</b>?`:`Which term matches this definition?<br><span style="font-weight:400">${GLOSS_EN[g.id]}</span>`;
- return {t:g.t,ty:'mc',q,opts:[g[key],...d.map(x=>x[key])],ok:0,e:`<b>${g.en}</b> – ${g.hu}. ${GLOSS_EN[g.id]}`,link:{href:'szoszedet.html#'+g.id,text:'Word card'}}};
+ return {t:g.t,ty:'mc',q,opts:[g[key],...d.map(x=>x[key])],ok:0,e:`<strong>${g.en}</strong> – ${g.hu}. ${GLOSS_EN[g.id]}`,link:{href:'szoszedet.html#'+g.id,text:'Word card'}}};
 Quiz.start({topics:GLOSS_TOPICS_EN,questions:GLOSS.map(g=>({...g})),prepare,lang:'en',back:'glossary'});
 }
 </script>
