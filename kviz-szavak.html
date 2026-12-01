@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvíz 1: szavak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+</head>
+<body>
+<main class="narrow">
+  <div class="top"><a href="szoszedet.html">← Szószedet</a><a href="kviz-modszer.html">Kvíz 2: melyik képlettel? →</a></div>
+  <h1>Kvíz 1: Szavak és kifejezések</h1>
+  <p class="soft">Az első szint: érted-e a dolgozat szavait? Angolból magyarra, magyarból angolra, és meghatározásból a kifejezésre. A kérdések a szószedetből készülnek, minden körben más formában.</p>
+  <div id="app"></div>
+  <p class="soft" style="font-size:14px;margin-top:28px">v2.0 · 2026. december</p>
+</main>
+<script src="data/glossary.js"></script>
+<script src="assets/quiz.js"></script>
+<script>
+{
+const T=Object.fromEntries(GLOSS_TOPICS.map(t=>[t.k,t.name]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const prepare=g=>{if(g.q)return g;const ty=Math.random()*3|0;
+ let pool=GLOSS.filter(x=>x.t==g.t&&x.id!=g.id);if(pool.length<3)pool=GLOSS.filter(x=>x.id!=g.id);
+ const d=shuf(pool).slice(0,3);const key=ty==1?'en':ty==0?'hu':'en';
+ const q=ty==0?`What is the Hungarian for <b>“${g.en}”</b>?`:ty==1?`Hogy mondod angolul: <b>„${g.hu}”</b>?`:`Which term matches this meaning?<br><span style="font-weight:400">${g.mean}</span>`;
+ return {t:g.t,ty:'mc',q,opts:[g[key],...d.map(x=>x[key])],ok:0,e:`<b>${g.en}</b> – ${g.hu}. ${g.mean}<br><span class="soft">Eredet: ${g.oe}</span>`,link:{href:'szoszedet.html#'+g.id,text:'A szókártya'}}};
+Quiz.start({topics:T,questions:GLOSS.map(g=>({...g})),prepare,back:'szószedetet'});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+</body>
+</html>

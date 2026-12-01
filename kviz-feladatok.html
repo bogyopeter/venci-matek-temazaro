@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvíz 3: feladatok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+</head>
+<body>
+<main class="narrow">
+  <div class="top"><a href="kviz-modszer.html">← Kvíz 2: melyik képlettel?</a><a href="./">Főoldal</a></div>
+  <h1>Kvíz 3: Konkrét feladatok</h1>
+  <p class="soft">A harmadik szint: kiszámolod, és kiválasztod a helyes eredményt. Papír és ceruza legyen kéznél: előbb számolj, csak utána válassz. A kérdések angolul vannak, mint a dolgozatban, a magyarázatok magyarul.</p>
+  <div id="app"></div>
+  <p class="soft" style="font-size:14px;margin-top:28px">v2.0 · 2026. december</p>
+</main>
+<script src="data/q-feladatok.js"></script>
+<script src="assets/quiz.js"></script>
+<script>
+Quiz.start({topics:QF_TOPICS,questions:Quiz.parse(QF_RAW)});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+</body>
+</html>

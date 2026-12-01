@@ -6,36 +6,28 @@
 <title>Venci matek témazáró</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <style>
-/* VOICE a simple start page for revising, nothing in the way
-   IDEA the cover of a squared maths exercise book with a table of contents
-   PICTURE a parabola drawn on the cover grid
-   COLOUR white grid paper, deep blue ink, red pen accent
-   TYPE Lexend 700 titles, Lexend text
-   LAYOUT title and parabola, then one card per study tool */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161f);--grid:light-dark(#e3ebf7,#1d2533);--ink:light-dark(#13213f,#e6ecf7);--soft:light-dark(#4a5672,#a9b4ca);--blue:light-dark(#1b4fd6,#7fa4ff);--red:light-dark(#d1293d,#ff7a87);--card:light-dark(#ffffff,#171c27);--line:light-dark(#cfd9ea,#2c3647)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
-main{max-width:900px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
-.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:28px}
-h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
-.soft{color:var(--soft)}
-svg{width:100%;height:auto;display:block}
-.list{display:grid;gap:14px}
-a.card{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink)}
-a.card:hover,a.card:focus-visible{border-color:var(--blue);outline:none}
-a.card b{display:block;font-size:20px;color:var(--blue);margin-bottom:4px}
-footer{margin-top:28px;font-size:14px}
-@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:12px}
+.head svg{width:100%;height:auto;display:block}
+.stage{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;margin-top:26px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:20px;display:grid;place-items:center}
+.stage h2{margin:6px 0 4px}
+.links{display:grid;gap:10px;margin-top:10px}
+a.item{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--ink)}
+a.item:hover,a.item:focus-visible{border-color:var(--blue);outline:none}
+a.item b{display:block;color:var(--blue);font-size:18px}
+a.item span{color:var(--soft);font-size:15px}
+.grid5{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<main>
+<main class="narrow">
   <div class="head">
     <div>
       <h1>Matek témazáró: Quadratics</h1>
-      <p class="soft">Másodfokú egyenletek, egyenlőtlenségek, a parabola, gyökös egyenletek, egyenletrendszerek és szöveges feladatok. 10. osztály, angol nyelven.</p>
+      <p class="soft">Másodfokú egyenletek, egyenlőtlenségek, a parabola, gyökös egyenletek, egyenletrendszerek és szöveges feladatok. 10. osztály, angol nyelven. Haladj sorban: szavak → képletek → kvízek → kidolgozott feladatok.</p>
     </div>
     <svg viewBox="0 0 300 220" aria-hidden="true">
       <line x1="0" y1="140" x2="300" y2="140" stroke="var(--soft)" stroke-width="1.5"/>
@@ -45,12 +37,39 @@ footer{margin-top:28px;font-size:14px}
       <circle cx="150" cy="200" r="6" fill="var(--blue)"/>
     </svg>
   </div>
-  <div class="list">
-    <a class="card" href="szoszedet.html"><b>Szószedet és képletlap</b><span class="soft">Angol–magyar szakszavak, képletek, lépések, kidolgozott példák és tipikus csapdák.</span></a>
-    <a class="card" href="feladat1.html"><b>1. feladat – kidolgozott megoldás</b><span class="soft">Solve by plotting: az a)–e) részek lépésenként lapozva, épülő grafikonnal, angolul és magyarul.</span></a>
-    <a class="card" href="kviz.html"><b>Kvíz</b><span class="soft">55 kérdés 8 témában: számolós feleletválasztós és igaz–hamis. Válasz után megoldás, a végén témánkénti eredmény.</span></a>
-  </div>
-  <footer class="soft">v1.0 · 2026. december</footer>
+
+  <div class="stage"><div class="num">1</div><div>
+    <h2>Szószedet</h2>
+    <div class="links"><a class="item" href="szoszedet.html"><b>Szókártyák</b><span>76 angol–magyar kifejezés 6 témában, jelentéssel, példával és eredettel. Lapozható, kereshető.</span></a></div>
+  </div></div>
+
+  <div class="stage"><div class="num">2</div><div>
+    <h2>Képletlap</h2>
+    <div class="links"><a class="item" href="kepletlap.html"><b>Képletkártyák</b><span>18 kártya 9 témában: képlet, mikor használod, lépések, példa, csapda.</span></a></div>
+  </div></div>
+
+  <div class="stage"><div class="num">3</div><div>
+    <h2>Kvízek, a tanulás sorrendjében</h2>
+    <div class="links">
+      <a class="item" href="kviz-szavak.html"><b>Kvíz 1: Szavak és kifejezések</b><span>Angol ↔ magyar, meghatározásból a kifejezés. A szószedetből készül.</span></a>
+      <a class="item" href="kviz-modszer.html"><b>Kvíz 2: Melyik képlettel oldod meg?</b><span>33 kérdés: felismerni a módszert és az első lépést, számolás nélkül.</span></a>
+      <a class="item" href="kviz-feladatok.html"><b>Kvíz 3: Konkrét feladatok</b><span>55 kérdés: kiszámolod, és kiválasztod a helyes eredményt.</span></a>
+    </div>
+  </div></div>
+
+  <div class="stage"><div class="num">4</div><div>
+    <h2>Kidolgozott feladatok</h2>
+    <p class="soft" style="margin:0">A gyakorlólap feladatai lépésenként lapozva, angolul és magyarul.</p>
+    <div class="grid5">
+      <a class="item" href="feladat1.html"><b>1. Solve by plotting</b><span>Grafikus megoldás</span></a>
+      <a class="item" href="feladat2.html"><b>2. Inequalities</b><span>Egyenlőtlenségek</span></a>
+      <a class="item" href="feladat3.html"><b>3. Equations</b><span>Új ismeretlen, gyökös</span></a>
+      <a class="item" href="feladat4.html"><b>4. Systems</b><span>Egyenletrendszerek</span></a>
+      <a class="item" href="feladat5.html"><b>5. Word problems</b><span>Szöveges feladatok</span></a>
+    </div>
+  </div></div>
+
+  <p class="soft" style="font-size:14px;margin-top:32px">v2.0 · 2026. december</p>
 </main>
 </body>
 </html>

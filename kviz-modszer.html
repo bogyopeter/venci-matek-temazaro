@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvíz 2: melyik képlettel?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+</head>
+<body>
+<main class="narrow">
+  <div class="top"><a href="kviz-szavak.html">← Kvíz 1: szavak</a><a href="kviz-feladatok.html">Kvíz 3: feladatok →</a></div>
+  <h1>Kvíz 2: Melyik képlettel oldod meg?</h1>
+  <p class="soft">A második szint: nem kell kiszámolni, csak felismerni, melyik módszer kell, és mi az első lépés. Minden válasz után a megfelelő képletkártyára is ugorhatsz.</p>
+  <div id="app"></div>
+  <p class="soft" style="font-size:14px;margin-top:28px">v2.0 · 2026. december</p>
+</main>
+<script src="data/q-modszer.js"></script>
+<script src="assets/quiz.js"></script>
+<script>
+Quiz.start({topics:QM_TOPICS,questions:Quiz.parse(QM_RAW),back:'képletlapot'});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+</body>
+</html>
