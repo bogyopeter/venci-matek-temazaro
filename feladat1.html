@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. feladat megoldása</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a patient tutor at the desk, one step at a time, in two languages
+   IDEA the squared exercise book: each page adds one more line to the drawing, like solving with a pencil
+   PICTURE the coordinate system itself, growing step by step: f, then g, then the intersections, then the answer in red
+   COLOUR white grid paper, blue ink for f, orange for g, red pen for the solution
+   TYPE Lexend 700 titles, Lexend text, MathJax SVG for formulas
+   LAYOUT tabs a–e, graph and step text side by side on laptop, stacked on phone, pager at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161f);--grid:light-dark(#e3ebf7,#1d2533);--ink:light-dark(#13213f,#e6ecf7);--soft:light-dark(#4a5672,#a9b4ca);--blue:light-dark(#1b4fd6,#7fa4ff);--org:light-dark(#d96a00,#ffad5c);--red:light-dark(#d1293d,#ff7a87);--card:light-dark(#ffffff,#171c27);--line:light-dark(#cfd9ea,#2c3647);--tint:light-dark(#f2f6fd,#1a2130)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top a{color:var(--blue);text-decoration:none;font-weight:500;padding:10px 0}
+h1{font-size:clamp(28px,4.5vw,42px);line-height:1.05;margin:6px 0 6px}
+.soft{color:var(--soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button{min-width:56px}
+button{font:inherit;font-weight:500;min-height:44px;border-radius:10px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);padding:8px 16px;cursor:pointer}
+button.on,button.pri{background:var(--blue);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.task{font-size:20px;font-weight:500;margin:0 0 14px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+svg.g{width:100%;height:auto;display:block}
+svg.g text{font:500 13px Lexend,sans-serif}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:currentColor}
+.step{font-size:13px;color:var(--soft);margin-bottom:4px}
+.lang{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.lang h3{font-size:18px;margin:0 0 4px}
+.lang .en h3{color:var(--blue)}
+.lang .hu{border-top:1px dashed var(--line);padding-top:12px}
+.lang p{margin:0}
+.flag{font-size:12px;font-weight:700;color:var(--soft);letter-spacing:.02em;display:block;margin-bottom:2px}
+table.t{border-collapse:collapse;margin-top:12px;font-size:15px}
+table.t td{border:1px solid var(--line);padding:4px 10px;text-align:center}
+table.t td:first-child{font-weight:700;background:var(--tint)}
+.ans{margin-top:14px;background:var(--tint);border-left:4px solid var(--red);border-radius:8px;padding:10px 14px;font-weight:500}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--blue)}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+</head>
+<body>
+<main>
+  <div class="top"><a href="./">← Főoldal</a><a href="szoszedet.html">Szószedet és képletlap</a></div>
+  <h1>1. feladat: Solve by plotting</h1>
+  <p class="soft">„Solve the following equations and inequalities by plotting.” – Oldd meg grafikusan. Válassz részfeladatot, és lapozz lépésenként (a nyilakkal is megy).</p>
+  <div class="tabs" id="tabs"></div>
+  <p class="task" id="task"></p>
+  <div class="wrap">
+    <div class="card"><svg class="g" id="g"></svg><div class="legend"><span style="color:var(--blue)" id="lf"></span><span style="color:var(--org)" id="lg"></span><span style="color:var(--red)">megoldás / solution</span></div></div>
+    <div class="card">
+      <div class="step" id="pos"></div>
+      <div class="lang">
+        <div class="en"><span class="flag">ENGLISH</span><h3 id="ent"></h3><p id="en"></p></div>
+        <div class="hu"><span class="flag">MAGYAR</span><h3 id="hut"></h3><p id="hu"></p></div>
+      </div>
+      <div id="extra"></div>
+      <div class="pager"><button id="prev">← Előző</button><div class="dots" id="dots"></div><button class="pri" id="next">Következő →</button></div>
+    </div>
+  </div>
+</main>
+<script>
+{
+const P=[
+{id:'a',task:String.raw`a) \((x+2)^2=-x\)`,xr:[-6,3],yr:[-3,7],
+ f:{fn:x=>(x+2)**2,name:'f(x) = (x+2)²',lab:[-2,6.3,'middle']},
+ g:{fn:x=>-x,name:'g(x) = −x',lab:[1.1,-2.5,'start']},
+ fp:[[-4,4],[-3,1],[-2,0],[-1,1],[0,4]],gp:[[-4,4],[0,0],[2,-2]],xs:[[-4,4],[-1,1]],sol:{pts:[-4,-1]},
+ steps:[
+ {add:[],en:['Two functions','Treat each side of the equation as a separate function: the left side is \\(f(x)=(x+2)^2\\), the right side is \\(g(x)=-x\\). The solutions are the x-values where the two graphs meet.'],
+  hu:['Két függvény','Az egyenlet mindkét oldalát külön függvénynek tekintjük: bal oldal \\(f(x)=(x+2)^2\\), jobb oldal \\(g(x)=-x\\). A megoldás azok az x-ek, ahol a két grafikon találkozik.']},
+ {add:['f','fp'],en:['Plot f','\\(f(x)=(x+2)^2\\) is the basic parabola \\(x^2\\) shifted 2 units to the left. Vertex: \\((-2;\\,0)\\), it opens upwards.'],
+  hu:['f ábrázolása','\\(f(x)=(x+2)^2\\) az \\(x^2\\) alapparabola 2-vel balra tolva. Csúcspont: \\((-2;\\,0)\\), felfelé nyitott.'],tbl:[['x',-4,-3,-2,-1,0],['f(x)',4,1,0,1,4]]},
+ {add:['g','gp'],en:['Plot g','\\(g(x)=-x\\) is a straight line through the origin with slope \\(-1\\): one step right, one step down.'],
+  hu:['g ábrázolása','\\(g(x)=-x\\) egyenes az origón át, meredeksége \\(-1\\): egyet jobbra, egyet le.'],tbl:[['x',-4,0,2],['g(x)',4,0,-2]]},
+ {add:['xs'],en:['Read the intersections','The graphs meet at \\((-4;\\,4)\\) and \\((-1;\\,1)\\). The solutions are the x-coordinates of these points.'],
+  hu:['Metszéspontok leolvasása','A grafikonok a \\((-4;\\,4)\\) és a \\((-1;\\,1)\\) pontban metszik egymást. A megoldás a metszéspontok x-koordinátája.']},
+ {add:['sol'],en:['Check and answer','Substitute: \\(x=-4\\): \\((-2)^2=4=-(-4)\\) ✓; \\(x=-1\\): \\(1^2=1=-(-1)\\) ✓. Algebra agrees: \\(x^2+5x+4=0\\).'],
+  hu:['Ellenőrzés és válasz','Behelyettesítés: \\(x=-4\\): \\((-2)^2=4=-(-4)\\) ✓; \\(x=-1\\): \\(1^2=1=-(-1)\\) ✓. Algebrával is: \\(x^2+5x+4=0\\).'],ans:'\\(x_1=-4,\\quad x_2=-1\\)'}
+ ]},
+{id:'b',task:String.raw`b) \((x-3)^2-1\ge 3\)`,xr:[-1,7],yr:[-2,7],
+ f:{fn:x=>(x-3)**2-1,name:'f(x) = (x−3)² − 1',lab:[3,6.2,'middle']},
+ g:{fn:x=>3,name:'g(x) = 3',lab:[6.9,3.45,'end']},
+ fp:[[1,3],[2,0],[3,-1],[4,0],[5,3]],gp:[],xs:[[1,3],[5,3]],sol:{iv:[[null,1,0,1],[5,null,1,0]]},
+ steps:[
+ {add:[],en:['Two functions','Left side: \\(f(x)=(x-3)^2-1\\). Right side: \\(g(x)=3\\). We look for the x-values where \\(f\\) is above or equal to \\(g\\).'],
+  hu:['Két függvény','Bal oldal: \\(f(x)=(x-3)^2-1\\). Jobb oldal: \\(g(x)=3\\). Azokat az x-eket keressük, ahol \\(f\\) grafikonja \\(g\\) felett van vagy metszi.']},
+ {add:['f','fp'],en:['Plot f','Shift \\(x^2\\) 3 units right and 1 unit down. Vertex: \\((3;\\,-1)\\), opens upwards.'],
+  hu:['f ábrázolása','Az \\(x^2\\)-et 3-mal jobbra és 1-gyel lefelé toljuk. Csúcspont: \\((3;\\,-1)\\), felfelé nyitott.'],tbl:[['x',1,2,3,4,5],['f(x)',3,0,-1,0,3]]},
+ {add:['g'],en:['Plot g','\\(g(x)=3\\) is a horizontal line at height 3.'],
+  hu:['g ábrázolása','\\(g(x)=3\\) vízszintes egyenes 3 magasságban.']},
+ {add:['xs'],en:['Read the intersections','The parabola meets the line at \\((1;\\,3)\\) and \\((5;\\,3)\\).'],
+  hu:['Metszéspontok','A parabola az egyenest az \\((1;\\,3)\\) és az \\((5;\\,3)\\) pontban metszi.']},
+ {add:['sol'],en:['Where is f ≥ g?','Outside the intersections the parabola is above the line, between them it is below. Because of \\(\\ge\\) the endpoints are included. Test: \\(x=0\\): \\(8\\ge3\\) ✓, \\(x=3\\): \\(-1\\ge3\\) ✗.'],
+  hu:['Hol f ≥ g?','A metszéspontokon kívül a parabola az egyenes felett van, köztük alatta. A \\(\\ge\\) miatt a végpontok is benne vannak. Próba: \\(x=0\\): \\(8\\ge3\\) ✓, \\(x=3\\): \\(-1\\ge3\\) ✗.'],ans:'\\(x\\le1\\ \\text{ or }\\ x\\ge5,\\quad x\\in(-\\infty;\\,1]\\cup[5;\\,\\infty)\\)'}
+ ]},
+{id:'c',task:String.raw`c) \(-x^2-2x+3=(x-2)^2-1\)`,xr:[-5,5],yr:[-3,9],
+ f:{fn:x=>-(x**2)-2*x+3,name:'f(x) = −x² − 2x + 3',lab:[-4.8,5.6,'start']},
+ g:{fn:x=>(x-2)**2-1,name:'g(x) = (x−2)² − 1',lab:[2,6.6,'middle']},
+ fp:[[-3,0],[-2,3],[-1,4],[0,3],[1,0]],gp:[[0,3],[1,0],[2,-1],[3,0],[4,3]],xs:[[0,3],[1,0]],sol:{pts:[0,1]},
+ steps:[
+ {add:[],en:['Two functions','Left side: \\(f(x)=-x^2-2x+3\\). Right side: \\(g(x)=(x-2)^2-1\\). First write \\(f\\) in vertex form by completing the square: \\(-x^2-2x+3=-(x^2+2x)+3=-(x+1)^2+1+3=-(x+1)^2+4\\).'],
+  hu:['Két függvény','Bal oldal: \\(f(x)=-x^2-2x+3\\). Jobb oldal: \\(g(x)=(x-2)^2-1\\). Előbb \\(f\\)-et teljes négyzetté alakítjuk: \\(-x^2-2x+3=-(x^2+2x)+3=-(x+1)^2+1+3=-(x+1)^2+4\\).']},
+ {add:['f','fp'],en:['Plot f','\\(f(x)=-(x+1)^2+4\\): opens downwards (minus sign), vertex \\((-1;\\,4)\\). Zeros: \\(-3\\) and \\(1\\); y-intercept: \\(3\\).'],
+  hu:['f ábrázolása','\\(f(x)=-(x+1)^2+4\\): a mínusz miatt lefelé nyitott, csúcs \\((-1;\\,4)\\). Zérushelyek: \\(-3\\) és \\(1\\), y-tengelymetszet: \\(3\\).'],tbl:[['x',-3,-2,-1,0,1],['f(x)',0,3,4,3,0]]},
+ {add:['g','gp'],en:['Plot g','\\(g(x)=(x-2)^2-1\\): shift \\(x^2\\) 2 right and 1 down. Vertex \\((2;\\,-1)\\), zeros \\(1\\) and \\(3\\).'],
+  hu:['g ábrázolása','\\(g(x)=(x-2)^2-1\\): az \\(x^2\\)-et 2-vel jobbra, 1-gyel le toljuk. Csúcs \\((2;\\,-1)\\), zérushelyek \\(1\\) és \\(3\\).'],tbl:[['x',0,1,2,3,4],['g(x)',3,0,-1,0,3]]},
+ {add:['xs'],en:['Read the intersections','The two parabolas meet at \\((0;\\,3)\\) and \\((1;\\,0)\\).'],
+  hu:['Metszéspontok','A két parabola a \\((0;\\,3)\\) és az \\((1;\\,0)\\) pontban metszi egymást.']},
+ {add:['sol'],en:['Check and answer','Algebra: \\(-x^2-2x+3=x^2-4x+3\\Rightarrow 2x^2-2x=0\\Rightarrow 2x(x-1)=0\\), so \\(x=0\\) or \\(x=1\\). Same as the graph.'],
+  hu:['Ellenőrzés és válasz','Algebrával: \\(-x^2-2x+3=x^2-4x+3\\Rightarrow 2x^2-2x=0\\Rightarrow 2x(x-1)=0\\), tehát \\(x=0\\) vagy \\(x=1\\). Egyezik a grafikonnal.'],ans:'\\(x_1=0,\\quad x_2=1\\)'}
+ ]},
+{id:'d',task:String.raw`d) \(x^2+2x\lt\sqrt{x+1}-1\)`,xr:[-3,3],yr:[-2,4],
+ f:{fn:x=>x*x+2*x,name:'f(x) = x² + 2x',lab:[-2.85,3.5,'start']},
+ g:{fn:x=>x>=-1?Math.sqrt(x+1)-1:NaN,name:'g(x) = √(x+1) − 1',lab:[2.9,-0.45,'end']},
+ fp:[[-2,0],[-1,-1],[0,0],[1,3]],gp:[[-1,-1],[0,0],[3,1]],xs:[[-1,-1,'b'],[0,0,'l']],sol:{iv:[[-1,0,0,0]]},
+ steps:[
+ {add:[],en:['Two functions and the domain','Left side: \\(f(x)=x^2+2x\\). Right side: \\(g(x)=\\sqrt{x+1}-1\\). The square root exists only if \\(x+1\\ge0\\), so the domain is \\(x\\ge-1\\).'],
+  hu:['Két függvény és az értelmezési tartomány','Bal oldal: \\(f(x)=x^2+2x\\). Jobb oldal: \\(g(x)=\\sqrt{x+1}-1\\). A gyök csak akkor létezik, ha \\(x+1\\ge0\\), tehát az értelmezési tartomány \\(x\\ge-1\\).']},
+ {add:['f','fp'],en:['Plot f','Complete the square: \\(x^2+2x=(x+1)^2-1\\). Vertex \\((-1;\\,-1)\\), zeros \\(-2\\) and \\(0\\).'],
+  hu:['f ábrázolása','Teljes négyzettel: \\(x^2+2x=(x+1)^2-1\\). Csúcs \\((-1;\\,-1)\\), zérushelyek \\(-2\\) és \\(0\\).'],tbl:[['x',-2,-1,0,1],['f(x)',0,-1,0,3]]},
+ {add:['g','gp'],en:['Plot g','\\(\\sqrt{x}\\) shifted 1 left and 1 down. It starts at \\((-1;\\,-1)\\) and goes only to the right.'],
+  hu:['g ábrázolása','A \\(\\sqrt{x}\\) 1-gyel balra és 1-gyel lefelé tolva. A \\((-1;\\,-1)\\) pontból indul, és csak jobbra halad.'],tbl:[['x',-1,0,3],['g(x)',-1,0,1]]},
+ {add:['xs'],en:['Read the intersections','The graphs meet at \\((-1;\\,-1)\\) and \\((0;\\,0)\\).'],
+  hu:['Metszéspontok','A grafikonok a \\((-1;\\,-1)\\) és a \\((0;\\,0)\\) pontban találkoznak.']},
+ {add:['sol'],en:['Where is f < g?','Between \\(-1\\) and \\(0\\) the parabola is below the root graph. Test \\(x=-0.75\\): \\(f=-0.9375\\), \\(g=-0.5\\), so \\(f\\lt g\\) ✓. For \\(x\\gt0\\) the parabola is above. At \\(-1\\) and \\(0\\) the two sides are equal, and \\(\\lt\\) is strict, so the endpoints are excluded.'],
+  hu:['Hol f < g?','\\(-1\\) és \\(0\\) között a parabola a gyökfüggvény alatt van. Próba \\(x=-0{,}75\\): \\(f=-0{,}9375\\), \\(g=-0{,}5\\), tehát \\(f\\lt g\\) ✓. \\(x\\gt0\\)-ra a parabola van felül. \\(-1\\)-ben és \\(0\\)-ban a két oldal egyenlő, a \\(\\lt\\) pedig szigorú, ezért a végpontok nincsenek benne.'],ans:'\\(-1\\lt x\\lt 0,\\quad x\\in(-1;\\,0)\\)'}
+ ]},
+{id:'e',task:String.raw`e) \(f(x)=-x^2-2x+3,\ g(x)=x^2-4x+3\); solve \(-x^2-2x+3\le x^2-4x+3\)`,xr:[-5,5],yr:[-3,9],
+ f:{fn:x=>-(x**2)-2*x+3,name:'f(x) = −x² − 2x + 3',lab:[-4.8,5.6,'start']},
+ g:{fn:x=>x*x-4*x+3,name:'g(x) = x² − 4x + 3',lab:[2,6.6,'middle']},
+ fp:[[-3,0],[-2,3],[-1,4],[0,3],[1,0]],gp:[[0,3],[1,0],[2,-1],[3,0],[4,3]],xs:[[0,3],[1,0]],sol:{iv:[[null,0,0,1],[1,null,1,0]]},
+ steps:[
+ {add:['f','fp'],en:['Plot f','Vertex form: \\(f(x)=-(x+1)^2+4\\). Opens downwards, vertex \\((-1;\\,4)\\), zeros \\(-3\\) and \\(1\\), y-intercept \\(3\\).'],
+  hu:['f ábrázolása','Teljes négyzetes alak: \\(f(x)=-(x+1)^2+4\\). Lefelé nyitott, csúcs \\((-1;\\,4)\\), zérushelyek \\(-3\\) és \\(1\\), y-tengelymetszet \\(3\\).'],tbl:[['x',-3,-2,-1,0,1],['f(x)',0,3,4,3,0]]},
+ {add:['g','gp'],en:['Plot g','Vertex form: \\(x^2-4x+3=(x-2)^2-4+3=(x-2)^2-1\\). Opens upwards, vertex \\((2;\\,-1)\\), zeros \\(1\\) and \\(3\\).'],
+  hu:['g ábrázolása','Teljes négyzetes alak: \\(x^2-4x+3=(x-2)^2-4+3=(x-2)^2-1\\). Felfelé nyitott, csúcs \\((2;\\,-1)\\), zérushelyek \\(1\\) és \\(3\\).'],tbl:[['x',0,1,2,3,4],['g(x)',3,0,-1,0,3]]},
+ {add:['xs'],en:['Read the intersections','The graphs meet at \\((0;\\,3)\\) and \\((1;\\,0)\\). (Same parabolas as in part c.)'],
+  hu:['Metszéspontok','A grafikonok a \\((0;\\,3)\\) és az \\((1;\\,0)\\) pontban metszik egymást. (Ugyanaz a két parabola, mint a c) részben.)']},
+ {add:['sol'],en:['Where is f ≤ g?','We need the x-values where the graph of \\(f\\) is below or on the graph of \\(g\\). Between \\(0\\) and \\(1\\), \\(f\\) is above (test \\(x=0.5\\): \\(1.75\\gt1.25\\)), everywhere else it is below. Because of \\(\\le\\) the endpoints are included.'],
+  hu:['Hol f ≤ g?','Azok az x-ek kellenek, ahol \\(f\\) grafikonja \\(g\\) alatt van vagy metszi. \\(0\\) és \\(1\\) között \\(f\\) van felül (próba \\(x=0{,}5\\): \\(1{,}75\\gt1{,}25\\)), mindenhol máshol alul. A \\(\\le\\) miatt a végpontok is benne vannak.']},
+ {add:[],en:['Check and answer','Algebra: \\(0\\le 2x^2-2x=2x(x-1)\\). This upward parabola is non-negative outside its zeros \\(0\\) and \\(1\\). Same as the graph.'],
+  hu:['Ellenőrzés és válasz','Algebrával: \\(0\\le 2x^2-2x=2x(x-1)\\). Ez a felfelé nyitott parabola a \\(0\\) és \\(1\\) zérushelyein kívül nemnegatív. Egyezik a grafikonnal.'],ans:'\\(x\\le0\\ \\text{ or }\\ x\\ge1,\\quad x\\in(-\\infty;\\,0]\\cup[1;\\,\\infty)\\)'}
+ ]}
+];
+const $=id=>document.getElementById(id);
+const tp=el=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});else setTimeout(()=>tp(el),200)};
+const fmt=v=>String(v).replace('-','−');
+let p=0,s=0;
+$('tabs').innerHTML=P.map((q,i)=>`<button data-i="${i}">${q.id})</button>`).join('');
+function draw(){
+ const q=P[p],W=520,[x0,x1]=q.xr,[y0,y1]=q.yr,k=W/(x1-x0),H=Math.round(k*(y1-y0));
+ const X=x=>(x-x0)*k,Y=y=>(y1-y)*k;
+ const on=new Set(q.steps.slice(0,s+1).flatMap(t=>t.add));
+ let o=`<defs><clipPath id="c"><rect width="${W}" height="${H}"/></clipPath><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>`;
+ o+=`<rect width="${W}" height="${H}" fill="var(--card)"/>`;
+ for(let x=Math.ceil(x0);x<=x1;x++)o+=`<line x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}" stroke="var(--grid)"/>`;
+ for(let y=Math.ceil(y0);y<=y1;y++)o+=`<line x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}" stroke="var(--grid)"/>`;
+ o+=`<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="var(--soft)" stroke-width="1.5"/><line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}" stroke="var(--soft)" stroke-width="1.5"/>`;
+ for(let x=Math.ceil(x0);x<=x1;x++)if(x&&x>x0&&x<x1)o+=`<text x="${X(x)}" y="${Y(0)+16}" text-anchor="middle" fill="var(--soft)" style="font-size:11px">${fmt(x)}</text>`;
+ for(let y=Math.ceil(y0);y<=y1;y++)if(y&&y>y0&&y<y1)o+=`<text x="${X(0)-6}" y="${Y(y)+4}" text-anchor="end" fill="var(--soft)" style="font-size:11px">${fmt(y)}</text>`;
+ const curve=(fn,col)=>{let d='',pen=false;for(let i=0;i<=400;i++){const x=x0+(x1-x0)*i/400,y=fn(x);if(!isFinite(y)||y>y1+2||y<y0-2){pen=false;continue}d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="3.2" clip-path="url(#c)"/>`};
+ if(on.has('sol')&&q.sol.iv)for(const [a,b,ac,bc] of q.sol.iv){const xa=a==null?0:X(a),xb=b==null?W:X(b);o+=`<line x1="${xa+(a==null?4:0)}" y1="${Y(0)}" x2="${xb-(b==null?4:0)}" y2="${Y(0)}" stroke="var(--red)" stroke-width="6" stroke-linecap="round" ${a==null?'marker-start="url(#ar)"':''} ${b==null?'marker-end="url(#ar)"':''}/>`;}
+ if(on.has('f'))o+=curve(q.f.fn,'var(--blue)');
+ if(on.has('g'))o+=curve(q.g.fn,'var(--org)');
+ if(on.has('fp'))o+=q.fp.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="var(--blue)"/>`).join('');
+ if(on.has('gp'))o+=q.gp.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="var(--org)"/>`).join('');
+ if(on.has('f'))o+=`<text x="${X(q.f.lab[0])}" y="${Y(q.f.lab[1])}" text-anchor="${q.f.lab[2]}" fill="var(--blue)">${q.f.name}</text>`;
+ if(on.has('g'))o+=`<text x="${X(q.g.lab[0])}" y="${Y(q.g.lab[1])}" text-anchor="${q.g.lab[2]}" fill="var(--org)">${q.g.name}</text>`;
+ if(on.has('xs'))o+=q.xs.map(([x,y,side])=>`<line x1="${X(x)}" y1="${Y(y)}" x2="${X(x)}" y2="${Y(0)}" stroke="var(--ink)" stroke-dasharray="4 4"/><circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="${X(x)+(side=='l'?-10:10)}" y="${Y(y)+(side=='b'?22:-10)}" text-anchor="${side=='l'?'end':'start'}" fill="var(--ink)">(${fmt(x)}; ${fmt(y)})</text>`).join('');
+ if(on.has('sol')){const ends=q.sol.pts?q.sol.pts.map(x=>[x,1]):q.sol.iv.flatMap(([a,b,ac,bc])=>[[a,ac],[b,bc]]).filter(e=>e[0]!=null);
+  o+=ends.map(([x,c])=>`<circle cx="${X(x)}" cy="${Y(0)}" r="6.5" fill="${c?'var(--red)':'var(--card)'}" stroke="var(--red)" stroke-width="3"/>`).join('');}
+ const g=$('g');g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=o;
+ $('lf').textContent=q.f.name;$('lg').textContent=q.g.name;
+}
+function show(){
+ const q=P[p],t=q.steps[s];
+ [...$('tabs').children].forEach((b,i)=>b.classList.toggle('on',i===p));
+ $('task').innerHTML=q.task;
+ $('pos').textContent=`${q.id}) feladat · ${s+1}. lépés / ${q.steps.length} · Step ${s+1} of ${q.steps.length}`;
+ $('ent').textContent=t.en[0];$('en').innerHTML=t.en[1];$('hut').textContent=t.hu[0];$('hu').innerHTML=t.hu[1];
+ $('extra').innerHTML=(t.tbl?`<table class="t">${t.tbl.map(r=>`<tr>${r.map(c=>`<td>${typeof c=='number'?fmt(c):c}</td>`).join('')}</tr>`).join('')}</table>`:'')+(t.ans?`<div class="ans">Answer / Válasz: ${t.ans}</div>`:'');
+ $('dots').innerHTML=q.steps.map((_,i)=>`<i class="${i<=s?'on':''}"></i>`).join('');
+ $('prev').disabled=p===0&&s===0;
+ $('next').textContent=s<q.steps.length-1?'Következő →':(p<P.length-1?`${P[p+1].id}) feladat →`:'Kész ✓');
+ $('next').disabled=s===q.steps.length-1&&p===P.length-1;
+ draw();tp(document.querySelector('main'));
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){p=+b.dataset.i;s=0;show()}});
+const next=()=>{if(s<P[p].steps.length-1)s++;else if(p<P.length-1){p++;s=0}show()};
+const prev=()=>{if(s>0)s--;else if(p>0){p--;s=P[p].steps.length-1}show()};
+$('next').onclick=next;$('prev').onclick=prev;
+document.addEventListener('keydown',e=>{if(e.key=='ArrowRight')next();else if(e.key=='ArrowLeft')prev()});
+show();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+</body>
+</html>
