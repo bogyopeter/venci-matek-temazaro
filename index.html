@@ -10,8 +10,7 @@
 <style>
 .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:12px}
 .head svg{width:100%;height:auto;display:block}
-.stage{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;margin-top:26px}
-.num{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:20px;display:grid;place-items:center}
+.stage{margin-top:30px}
 .stage h2{margin:6px 0 4px}
 .links{display:grid;gap:10px;margin-top:10px}
 a.item{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--ink)}
@@ -19,7 +18,7 @@ a.item:hover,a.item:focus-visible{border-color:var(--blue);outline:none}
 a.item b{display:block;color:var(--blue);font-size:18px}
 a.item span{color:var(--soft);font-size:15px}
 .grid5{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
-@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -38,17 +37,17 @@ a.item span{color:var(--soft);font-size:15px}
     </svg>
   </div>
 
-  <div class="stage"><div class="num">1</div><div>
+  <div class="stage"><div>
     <h2>Szószedet</h2>
     <div class="links"><a class="item" href="szoszedet.html"><b>Szókártyák</b><span>76 angol–magyar kifejezés 6 témában, jelentéssel, példával és eredettel. Lapozható, kereshető.</span></a></div>
   </div></div>
 
-  <div class="stage"><div class="num">2</div><div>
+  <div class="stage"><div>
     <h2>Képletlap</h2>
     <div class="links"><a class="item" href="kepletlap.html"><b>Képletkártyák</b><span>18 kártya 9 témában: képlet, mikor használod, lépések, példa, csapda.</span></a></div>
   </div></div>
 
-  <div class="stage"><div class="num">3</div><div>
+  <div class="stage"><div>
     <h2>Kvízek, a tanulás sorrendjében</h2>
     <div class="links">
       <a class="item" href="kviz-szavak.html"><b>Kvíz 1: Szavak és kifejezések</b><span>Angol ↔ magyar, meghatározásból a kifejezés. A szószedetből készül.</span></a>
@@ -57,7 +56,7 @@ a.item span{color:var(--soft);font-size:15px}
     </div>
   </div></div>
 
-  <div class="stage"><div class="num">4</div><div>
+  <div class="stage"><div>
     <h2>Kidolgozott feladatok</h2>
     <p class="soft" style="margin:0">A gyakorlólap feladatai lépésenként lapozva, angolul és magyarul.</p>
     <div class="grid5">
