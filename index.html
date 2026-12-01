@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venci matek témazáró</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a simple start page for revising, nothing in the way
+   IDEA the cover of a squared maths exercise book with a table of contents
+   PICTURE a parabola drawn on the cover grid
+   COLOUR white grid paper, deep blue ink, red pen accent
+   TYPE Lexend 700 titles, Lexend text
+   LAYOUT title and parabola, then one card per study tool */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161f);--grid:light-dark(#e3ebf7,#1d2533);--ink:light-dark(#13213f,#e6ecf7);--soft:light-dark(#4a5672,#a9b4ca);--blue:light-dark(#1b4fd6,#7fa4ff);--red:light-dark(#d1293d,#ff7a87);--card:light-dark(#ffffff,#171c27);--line:light-dark(#cfd9ea,#2c3647)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:28px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.soft{color:var(--soft)}
+svg{width:100%;height:auto;display:block}
+.list{display:grid;gap:14px}
+a.card{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink)}
+a.card:hover,a.card:focus-visible{border-color:var(--blue);outline:none}
+a.card b{display:block;font-size:20px;color:var(--blue);margin-bottom:4px}
+footer{margin-top:28px;font-size:14px}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <div>
+      <h1>Matek témazáró: Quadratics</h1>
+      <p class="soft">Másodfokú egyenletek, egyenlőtlenségek, a parabola, gyökös egyenletek, egyenletrendszerek és szöveges feladatok. 10. osztály, angol nyelven.</p>
+    </div>
+    <svg viewBox="0 0 300 220" aria-hidden="true">
+      <line x1="0" y1="140" x2="300" y2="140" stroke="var(--soft)" stroke-width="1.5"/>
+      <line x1="150" y1="0" x2="150" y2="220" stroke="var(--soft)" stroke-width="1.5"/>
+      <path d="M60 20 Q150 380 240 20" fill="none" stroke="var(--blue)" stroke-width="4"/>
+      <line x1="90" y1="140" x2="210" y2="140" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="150" cy="200" r="6" fill="var(--blue)"/>
+    </svg>
+  </div>
+  <div class="list">
+    <a class="card" href="szoszedet.html"><b>Szószedet és képletlap</b><span class="soft">Angol–magyar szakszavak, képletek, lépések, kidolgozott példák és tipikus csapdák.</span></a>
+    <a class="card" href="kviz.html"><b>Kvíz</b><span class="soft">55 kérdés 8 témában: számolós feleletválasztós és igaz–hamis. Válasz után megoldás, a végén témánkénti eredmény.</span></a>
+  </div>
+  <footer class="soft">v1.0 · 2026. december</footer>
+</main>
+</body>
+</html>

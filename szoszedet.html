@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratics szószedet és képletlap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm study sheet a 10th grader can read the night before the test
+   IDEA a squared maths exercise book: faint grid paper, blue ink, the teacher's red pen for traps
+   PICTURE a parabola drawn on the grid with its vertex, roots and axis named
+   COLOUR white grid paper, deep blue ink, red pen accent for warnings; night: dark slate paper, same ink logic
+   TYPE Lexend 700 for titles, Lexend for text, MathJax SVG for every formula
+   LAYOUT title + figure band, sticky section links, glossary tables by topic, formula cards in two columns on laptop, one on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161f);--grid:light-dark(#e3ebf7,#1d2533);--ink:light-dark(#13213f,#e6ecf7);--soft:light-dark(#4a5672,#a9b4ca);--blue:light-dark(#1b4fd6,#7fa4ff);--red:light-dark(#d1293d,#ff7a87);--card:light-dark(#ffffffee,#171c27ee);--line:light-dark(#cfd9ea,#2c3647);--tint:light-dark(#f2f6fd,#1a2130)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h2{font-size:30px;line-height:1.1;margin:0 0 6px}
+h3{font-size:19px;margin:0 0 8px;color:var(--blue)}
+p{max-width:70ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero p{color:var(--soft)}
+.ver{display:inline-block;border:1.5px solid var(--blue);color:var(--blue);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:500}
+.fig svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.fig text{font:500 14px Lexend,sans-serif;fill:var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:8px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--tint);outline:2px solid var(--blue);outline-offset:-2px}
+.lead{color:var(--soft);margin:0 0 20px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--soft);font-size:13px;border-bottom:1.5px solid var(--line);padding:6px 8px}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--blue)}
+td:nth-child(2){font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card.wide{grid-column:1/-1}
+.f{background:var(--tint);border-radius:8px;padding:10px 14px;margin:10px 0;overflow-x:auto}
+.ex{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
+.ex b{color:var(--blue)}
+.trap{border-left:3px solid var(--red);padding:4px 0 4px 14px;margin:12px 0}
+.trap b{color:var(--red)}
+ol,ul{padding-left:22px;margin:8px 0}li{margin:3px 0}
+.scroll{overflow-x:auto}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--soft);font-weight:400;font-size:13px}.stack td:empty{display:none}}
+@media print{nav{display:none}body{background:none}.card,.group{break-inside:avoid}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div>
+    <span class="ver">v1.0</span>
+    <h1>Quadratics: szószedet és képletlap</h1>
+    <p>A 10. osztályos témazáróhoz: másodfokú egyenletek, egyenlőtlenségek, a parabola, a másodfokúra visszavezethető és a gyökös egyenletek, egyenletrendszerek, szöveges feladatok. Az angol kifejezések vastagon, mellettük a magyar megfelelőjük. A mintapéldák szándékosan nem a gyakorlólap feladatai.</p>
+  </div>
+  <div class="fig" aria-label="A y = (x−1)² − 4 parabola csúcsponttal, zérushelyekkel és szimmetriatengellyel">
+    <svg viewBox="0 0 360 330" role="img">
+      <defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern></defs>
+      <rect width="360" height="330" fill="url(#g)"/>
+      <line x1="0" y1="180" x2="360" y2="180" stroke="var(--soft)" stroke-width="1.5"/>
+      <line x1="120" y1="0" x2="120" y2="330" stroke="var(--soft)" stroke-width="1.5"/>
+      <line x1="150" y1="20" x2="150" y2="320" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <line x1="90" y1="180" x2="210" y2="180" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M60 30 Q150 570 240 30" fill="none" stroke="var(--blue)" stroke-width="3.5"/>
+      <circle cx="90" cy="180" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+      <circle cx="210" cy="180" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+      <circle cx="150" cy="300" r="6" fill="var(--blue)"/>
+      <text x="246" y="34">y = (x − 1)² − 4</text>
+      <text x="162" y="318">vertex (1; −4)</text>
+      <text x="8" y="172">root x₁ = −1</text>
+      <text x="218" y="172">root x₂ = 3</text>
+      <text x="158" y="62">axis x = 1</text>
+      <text x="104" y="206" style="fill:var(--red)">f(x) &lt; 0</text>
+    </svg>
+  </div>
+</header>
+
+<nav><div class="scroll">
+  <a href="./">← Főoldal</a>
+  <a href="kviz.html">Kvíz</a>
+  <a href="#szoszedet">Szószedet</a>
+  <a href="#k-megoldokeplet">Megoldóképlet</a>
+  <a href="#k-parabola">Parabola</a>
+  <a href="#k-grafikus">Grafikus megoldás</a>
+  <a href="#k-egyenlotlenseg">Egyenlőtlenségek</a>
+  <a href="#k-visszavezetheto">Új ismeretlen</a>
+  <a href="#k-gyokos">Gyökös egyenletek</a>
+  <a href="#k-rendszer">Egyenletrendszerek</a>
+  <a href="#k-szoveges">Szöveges feladatok</a>
+</div></nav>
+
+<section class="band" id="szoszedet">
+  <h2>Szószedet</h2>
+  <p class="lead">Témakörönként. Ha a dolgozatban egy szót nem értesz, itt keresd.</p>
+  <div id="gloss"></div>
+</section>
+
+<section class="band" id="kepletlap">
+  <h2>Képletlap</h2>
+  <p class="lead">Minden témánál a képlet, a lépések, egy kidolgozott példa és a tipikus csapda pirossal.</p>
+  <div class="cards">
+
+    <div class="card" id="k-megoldokeplet">
+      <h3>1. Quadratic formula – megoldóképlet</h3>
+      <p>Az alak: \(ax^2+bx+c=0\), ahol \(a\neq 0\).</p>
+      <div class="f">\[x_{1,2}=\frac{-b\pm\sqrt{D}}{2a},\qquad D=b^2-4ac\]</div>
+      <ul>
+        <li>\(D>0\): two real roots – két különböző valós gyök</li>
+        <li>\(D=0\): one (double) root – egy kétszeres gyök</li>
+        <li>\(D<0\): no real solution – nincs valós gyök</li>
+      </ul>
+      <div class="ex"><b>Példa.</b> \(2x^2-5x-3=0\): \(D=25+24=49\), így \(x_{1,2}=\frac{5\pm7}{4}\), tehát \(x_1=3,\ x_2=-\tfrac12\).</div>
+      <div class="trap"><b>Csapda.</b> A \(b\) előjelével együtt helyettesíts: ha \(b=-5\), akkor \(-b=5\) és \(b^2=25\), nem \(-25\).</div>
+    </div>
+
+    <div class="card">
+      <h3>2. Factored form és Vieta's formulas</h3>
+      <p>Gyöktényezős alak (factored form), ha \(x_1, x_2\) a gyökök:</p>
+      <div class="f">\[ax^2+bx+c=a(x-x_1)(x-x_2)\]</div>
+      <p>Viète-formulák (Vieta's formulas): a gyökök összege és szorzata.</p>
+      <div class="f">\[x_1+x_2=-\frac{b}{a},\qquad x_1\cdot x_2=\frac{c}{a}\]</div>
+      <div class="ex"><b>Példa.</b> \(x^2-x-6\): gyökei \(3\) és \(-2\), mert összegük \(1\), szorzatuk \(-6\). Tehát \(x^2-x-6=(x-3)(x+2)\).</div>
+      <p>Hasznos azonosságok: \((a\pm b)^2=a^2\pm2ab+b^2\), \(a^2-b^2=(a-b)(a+b)\), \(x^2+y^2=(x+y)^2-2xy\).</p>
+    </div>
+
+    <div class="card" id="k-parabola">
+      <h3>3. Vertex form – teljes négyzetté kiegészítés</h3>
+      <div class="f">\[f(x)=a(x-u)^2+v,\qquad \text{vertex } (u;\,v),\quad u=-\frac{b}{2a}\]</div>
+      <ol>
+        <li>Az \(x\) együtthatójának felét vedd: \(\tfrac{b}{2}\) (ha \(a=1\)).</li>
+        <li>Írd fel \(\left(x+\tfrac b2\right)^2\)-ként, és vond le, amit így hozzáadtál: \(\left(\tfrac b2\right)^2\).</li>
+      </ol>
+      <div class="ex"><b>Példa.</b> \(x^2-6x+5=(x-3)^2-9+5=(x-3)^2-4\). Vertex: \((3;\,-4)\), minimum \(-4\), axis of symmetry \(x=3\).</div>
+      <div class="trap"><b>Csapda.</b> \((x-3)^2\) csúcsa \(x=+3\)-nál van, \((x+2)^2\) csúcsa \(x=-2\)-nél. Az előjel megfordul!</div>
+    </div>
+
+    <div class="card">
+      <h3>4. Transformations – függvénytranszformációk</h3>
+      <ul>
+        <li>\(f(x)=(x-u)^2\): shift right by \(u\) – eltolás jobbra \(u\)-val (ha \(u<0\), balra)</li>
+        <li>\(f(x)=x^2+v\): shift up by \(v\) – eltolás felfelé (ha \(v<0\), lefelé)</li>
+        <li>\(f(x)=-x^2\): reflection in the x-axis – tükrözés, lefelé nyitott (opens downwards)</li>
+        <li>\(f(x)=a\,x^2\), \(|a|>1\): stretch – nyújtás, keskenyebb parabola</li>
+        <li>\(g(x)=\sqrt{x-u}+v\): a gyökfüggvény a \((u;\,v)\) pontból indul jobbra, domain \(x\ge u\)</li>
+      </ul>
+      <div class="ex"><b>Példa.</b> \(-x^2+4x-3=-(x-2)^2+1\): lefelé nyitott, csúcs \((2;\,1)\), maximum \(1\), zérushelyek \(1\) és \(3\).</div>
+      <p>Ábrázolás menete: csúcspont, nyitás iránya, zérushelyek, y-tengelymetszet \((0;\,c)\), plusz 1–2 pont a szimmetria alapján.</p>
+    </div>
+
+    <div class="card" id="k-grafikus">
+      <h3>5. Solving by plotting – grafikus megoldás</h3>
+      <p>A bal és a jobb oldalt külön függvényként ábrázolod ugyanabban a koordináta-rendszerben: \(f(x)\) = bal oldal, \(g(x)\) = jobb oldal.</p>
+      <ul>
+        <li>\(f(x)=g(x)\): a metszéspontok (intersection points) x-koordinátái</li>
+        <li>\(f(x)<g(x)\): ahol \(f\) grafikonja \(g\) alatt van</li>
+        <li>\(f(x)\ge g(x)\): ahol \(f\) felette van vagy metszi (a metszéspontok is benne vannak)</li>
+      </ul>
+      <div class="ex"><b>Példa.</b> \(x^2\le x+2\). A parabola és az egyenes metszéspontjai \(x=-1\) és \(x=2\). A parabola köztük van az egyenes alatt, így a megoldás \([-1;\,2]\).</div>
+      <div class="trap"><b>Csapda.</b> Grafikus megoldásnál is ellenőrizd a leolvasott értékeket behelyettesítéssel. Gyökfüggvénynél figyelj az értelmezési tartományra: \(\sqrt{x+1}\) csak \(x\ge-1\)-re létezik.</div>
+    </div>
+
+    <div class="card" id="k-egyenlotlenseg">
+      <h3>6. Quadratic inequalities – másodfokú egyenlőtlenségek</h3>
+      <ol>
+        <li>Rendezd 0-ra: \(ax^2+bx+c\ \square\ 0\).</li>
+        <li>Számold ki a gyököket (vagy lásd be, hogy \(D<0\)).</li>
+        <li>Vázold a parabolát: \(a>0\) felfelé, \(a<0\) lefelé nyitott.</li>
+        <li>Olvasd le, hol van a tengely felett (\(>0\)) vagy alatt (\(<0\)).</li>
+      </ol>
+      <p>Ha \(a>0\) és két gyök van: \(>0\) a gyökökön kívül, \(<0\) a gyökök között.</p>
+      <div class="ex"><b>Példa.</b> \(x^2-x-6\le0\): gyökök \(-2\) és \(3\), felfelé nyitott, így \(x\in[-2;\,3]\).</div>
+      <div class="ex"><b>Példa.</b> \(-x^2+4x-5<0\): \(D=16-20<0\), nincs zérushely, lefelé nyitott, tehát mindig negatív: \(x\in\mathbb{R}\). Ha \(>0\) lett volna: no solution, \(\emptyset\).</div>
+      <div class="trap"><b>Csapda.</b> Ha \(-1\)-gyel szorzol, a relációjel megfordul: \(-5x^2+\dots\le0\) helyett \(5x^2-\dots\ge0\).</div>
+    </div>
+
+    <div class="card wide">
+      <h3>7. Rational inequalities – törtes egyenlőtlenségek, előjeltáblázat (sign chart)</h3>
+      <ol>
+        <li>Alakítsd szorzattá a számlálót (numerator) és a nevezőt (denominator).</li>
+        <li>Írd fel az összes nullhelyet egy számegyenesre.</li>
+        <li>Minden tényező előjelét vizsgáld intervallumonként, és szorozd össze az előjeleket.</li>
+        <li>A nevező nullhelye soha nem tartozik a megoldáshoz (osztás nullával: undefined), ezért ott mindig nyitott a végpont.</li>
+      </ol>
+      <div class="ex"><b>Példa.</b> \(\dfrac{x^2-9}{x^2-x-2}<0\), vagyis \(\dfrac{(x-3)(x+3)}{(x-2)(x+1)}<0\). Nullhelyek: \(-3,\,-1,\,2,\,3\).
+        <div class="scroll"><table style="margin-top:10px;min-width:520px">
+          <tr><th></th><th>\(x<-3\)</th><th>\(-3<x<-1\)</th><th>\(-1<x<2\)</th><th>\(2<x<3\)</th><th>\(x>3\)</th></tr>
+          <tr><td>\(x-3\)</td><td>−</td><td>−</td><td>−</td><td>−</td><td>+</td></tr>
+          <tr><td>\(x+3\)</td><td>−</td><td>+</td><td>+</td><td>+</td><td>+</td></tr>
+          <tr><td>\(x-2\)</td><td>−</td><td>−</td><td>−</td><td>+</td><td>+</td></tr>
+          <tr><td>\(x+1\)</td><td>−</td><td>−</td><td>+</td><td>+</td><td>+</td></tr>
+          <tr><td>tört</td><td>+</td><td><b>−</b></td><td>+</td><td><b>−</b></td><td>+</td></tr>
+        </table></div>
+        Megoldás: \(x\in(-3;\,-1)\cup(2;\,3)\).
+      </div>
+      <div class="trap"><b>Csapda.</b> Ne szorozz be a nevezővel, mert nem tudod az előjelét! Ha a számláló és a nevező egyszerűsíthető, az egyszerűsített tényező nullhelye akkor is kimarad a megoldásból.</div>
+    </div>
+
+    <div class="card" id="k-visszavezetheto">
+      <h3>8. Substitution – új ismeretlen bevezetése</h3>
+      <p>Ha az egyenletben csak \(x^{2n}\) és \(x^n\) szerepel, legyen \(t=x^n\), így másodfokú lesz.</p>
+      <div class="ex"><b>Biquadratic.</b> \(x^4-5x^2+4=0\), \(t=x^2\): \(t^2-5t+4=0\), \(t=1\) vagy \(t=4\). Visszahelyettesítve \(x=\pm1,\ \pm2\).</div>
+      <div class="ex"><b>Hatodfokú.</b> \(x^6-9x^3+8=0\), \(t=x^3\): \(t=1\) vagy \(t=8\), így \(x=1\) vagy \(x=2\).</div>
+      <div class="trap"><b>Csapda.</b> \(t=x^2\) esetén a negatív \(t\) nem ad valós \(x\)-et, azt el kell vetni. \(t=x^3\)-nál a negatív \(t\) is jó: \(x^3=-8\Rightarrow x=-2\). És ne felejts el visszahelyettesíteni!</div>
+    </div>
+
+    <div class="card" id="k-gyokos">
+      <h3>9. Radical equations – gyökös egyenletek</h3>
+      <ol>
+        <li>Kikötés (condition): a gyök alatt \(\ge0\), és ha \(\sqrt{\ }=\) kifejezés, akkor a kifejezés is \(\ge0\).</li>
+        <li>Izoláld a gyököt az egyik oldalra.</li>
+        <li>Emeld négyzetre mindkét oldalt (square both sides).</li>
+        <li>Oldd meg a másodfokú egyenletet.</li>
+        <li>Ellenőrizz behelyettesítéssel! A négyzetre emelés hamis gyököt (extraneous root) hozhat.</li>
+      </ol>
+      <div class="ex"><b>Példa.</b> \(\sqrt{2x+1}+1=x\). Izolálva: \(\sqrt{2x+1}=x-1\), kikötés \(x\ge1\). Négyzetre emelve: \(2x+1=x^2-2x+1\), így \(x^2-4x=0\), \(x=0\) vagy \(x=4\). A \(0\) nem felel meg a kikötésnek. Ellenőrzés: \(\sqrt9+1=4\) ✓. Megoldás: \(x=4\).</div>
+    </div>
+
+    <div class="card" id="k-rendszer">
+      <h3>10. Systems of equations – egyenletrendszerek</h3>
+      <p><b>Substitution method:</b> a lineáris egyenletből fejezd ki az egyik ismeretlent, és helyettesítsd be a másikba. A megoldás számpár: \((x;\,y)\).</p>
+      <div class="ex"><b>Példa.</b> \(x^2+y^2=25\), \(x+y=7\). \(y=7-x\), így \(x^2+(7-x)^2=25\), \(2x^2-14x+24=0\), \(x^2-7x+12=0\), \(x=3\) vagy \(4\). Megoldás: \((3;\,4)\) és \((4;\,3)\).</div>
+      <div class="ex"><b>Vieta trükk.</b> Ha \(x+y=s\) és \(xy=p\), akkor \(x\) és \(y\) a \(t^2-st+p=0\) gyökei. Például \(x+y=5,\ xy=6\): \(t=2,3\), tehát \((2;\,3)\) és \((3;\,2)\).</div>
+      <div class="ex"><b>Homogeneous.</b> \(2x^2+2y^2=5xy\), \(x+y=6\). Rendezve \(2x^2-5xy+2y^2=0\), osztva \(y^2\)-tel (\(y\neq0\)), \(t=\tfrac xy\): \(2t^2-5t+2=0\), \(t=2\) vagy \(\tfrac12\). Ha \(x=2y\): \((4;\,2)\). Ha \(y=2x\): \((2;\,4)\).</div>
+      <div class="trap"><b>Csapda.</b> Mindig számpárokat adj meg, és mindkét eredeti egyenletbe helyettesítve ellenőrizz.</div>
+    </div>
+
+    <div class="card wide" id="k-szoveges">
+      <h3>11. Word problems – szöveges feladatok</h3>
+      <ol>
+        <li>Jelöld az ismeretlent, mértékegységgel: „Let \(x\) be the width in cm.”</li>
+        <li>Írd fel az egyenletet a szöveg alapján.</li>
+        <li>Oldd meg.</li>
+        <li>Ellenőrizd a szöveg szerint: a negatív hossz, idő vagy darabszám nem lehet megoldás.</li>
+        <li>Válaszolj egész mondatban, mértékegységgel.</li>
+      </ol>
+      <div class="ex"><b>Terület (area).</b> Egy téglalap kerülete 26 cm, területe 40 cm². Az oldalak összege \(13\), szorzata \(40\): \(t^2-13t+40=0\), \(t=5\) vagy \(8\). Az oldalak 5 cm és 8 cm.</div>
+      <div class="ex"><b>Számfeladat.</b> Két egymást követő egész szám (consecutive integers) szorzata 132. \(n(n+1)=132\), \(n^2+n-132=0\), \(n=11\) vagy \(-12\). A számpárok: 11 és 12, illetve −12 és −11.</div>
+      <p>Gyakori sablonok: mozgás (distance = speed × time, \(s=v\cdot t\)), közös munka (rate of work: \(\tfrac1a+\tfrac1b=\tfrac1t\)), ár és mennyiség (price × quantity = total), egymást követő számok \((n,\ n+1)\), páros számok \((2n,\ 2n+2)\).</p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="band">v1.0 · 2026. december · a 10. osztályos „Practice problems” gyakorlólap témáihoz</footer>
+
+<script>
+{
+const G=[
+ ['Alapfogalmak',[
+  ['equation','egyenlet','Két kifejezés egyenlősége ismeretlennel.','\\(x^2=9\\)'],
+  ['inequality','egyenlőtlenség','Két kifejezés összehasonlítása \\(<,\\ >,\\ \\le,\\ \\ge\\) jellel.','\\(x^2>4\\)'],
+  ['variable / unknown','változó / ismeretlen','A betű, amelynek értékét keressük.','\\(x,\\ y,\\ t\\)'],
+  ['solve','megold','Megkeresni az összes értéket, amelyre az állítás igaz.','Solve for \\(x\\).'],
+  ['root / solution','gyök / megoldás','Az az érték, amely igazzá teszi az egyenletet.','\\(x=3\\) root of \\(x^2=9\\)'],
+  ['check','ellenőrzés','A kapott értéket visszahelyettesítjük az eredeti egyenletbe.','\\(3^2=9\\) ✓'],
+  ['substitute','behelyettesít','Egy betű helyére számot vagy kifejezést írunk.','\\(y=7-x\\)'],
+  ['simplify / rearrange','egyszerűsít / rendez','Átalakítás, amíg az egyik oldal 0 nem lesz.','\\(x^2-x-6=0\\)'],
+  ['set of real numbers','valós számok halmaza','Az összes valós szám: \\(\\mathbb{R}\\).','on the set of real numbers'],
+  ['real number pairs','valós számpárok','Egyenletrendszer megoldása: \\((x;\\,y)\\) párok.','\\((3;\\,4)\\)'],
+  ['no real solution','nincs valós megoldás','Nincs olyan valós szám, amely kielégítené.','\\(x^2=-1\\)'],
+  ['empty set','üres halmaz','A megoldáshalmaz, ha nincs megoldás.','\\(\\emptyset\\)'],
+ ]],
+ ['Másodfokú egyenlet',[
+  ['quadratic equation','másodfokú egyenlet','A legmagasabb kitevő 2.','\\(ax^2+bx+c=0\\)'],
+  ['coefficient','együttható','A változó előtt álló szám.','\\(3x^2\\): 3'],
+  ['leading coefficient','főegyüttható','Az \\(x^2\\) együtthatója, \\(a\\).','\\(-5x^2\\): \\(-5\\)'],
+  ['constant term','konstans tag','A változó nélküli tag, \\(c\\).','\\(x^2+3x+7\\): 7'],
+  ['quadratic formula','megoldóképlet','A gyököket adó képlet.','\\(\\frac{-b\\pm\\sqrt{D}}{2a}\\)'],
+  ['discriminant','diszkrimináns','\\(D=b^2-4ac\\), a gyök alatti rész; megmondja a gyökök számát.','\\(D<0\\): no real root'],
+  ['double root','kétszeres gyök','\\(D=0\\) esetén a két gyök egybeesik.','\\((x-2)^2=0\\)'],
+  ['factorise','szorzattá alakít','Összegből szorzatot csinálunk.','\\(x^2-9=(x-3)(x+3)\\)'],
+  ['factored form','gyöktényezős alak','\\(a(x-x_1)(x-x_2)\\)','\\((x-3)(x+2)\\)'],
+  ['completing the square','teljes négyzetté kiegészítés','Átírás \\(a(x-u)^2+v\\) alakba.','\\(x^2-6x+5=(x-3)^2-4\\)'],
+  ['Vieta\'s formulas','Viète-formulák','A gyökök összege \\(-\\tfrac ba\\), szorzata \\(\\tfrac ca\\).','\\(x_1+x_2,\\ x_1x_2\\)'],
+  ['sum / product','összeg / szorzat','Összeadás, illetve szorzás eredménye.','\\(x+y\\), \\(x\\cdot y\\)'],
+ ]],
+ ['Függvény, grafikon',[
+  ['quadratic function','másodfokú függvény','\\(f(x)=ax^2+bx+c\\), grafikonja parabola.','\\(f(x)=x^2\\)'],
+  ['parabola','parabola','A másodfokú függvény grafikonja.',''],
+  ['vertex','csúcspont (tengelypont)','A parabola legalsó vagy legfelső pontja.','\\((3;\\,-4)\\)'],
+  ['vertex form','teljes négyzetes alak','\\(a(x-u)^2+v\\), csúcs \\((u;\\,v)\\).','\\((x+2)^2-1\\)'],
+  ['axis of symmetry','szimmetriatengely','A csúcson átmenő függőleges egyenes.','\\(x=3\\)'],
+  ['opens upwards / downwards','felfelé / lefelé nyitott','\\(a>0\\) felfelé, \\(a<0\\) lefelé.','\\(-x^2\\): downwards'],
+  ['minimum / maximum','minimum / maximum','A függvény legkisebb / legnagyobb értéke, a csúcs y-koordinátája.','min \\(=-4\\)'],
+  ['zero / x-intercept','zérushely','Ahol a grafikon metszi az x-tengelyt, \\(f(x)=0\\).','\\(x=1\\)'],
+  ['y-intercept','y-tengelymetszet','\\(f(0)\\), a grafikon és az y-tengely metszéspontja.','\\((0;\\,c)\\)'],
+  ['plot / sketch the graph','ábrázol / vázol','Grafikont rajzolni a koordináta-rendszerbe.','by plotting'],
+  ['coordinate system','koordináta-rendszer','x- és y-tengely a síkon.',''],
+  ['intersection point','metszéspont','Ahol két grafikon találkozik.',''],
+  ['shift / translation','eltolás','A grafikon elcsúsztatása jobbra/balra, fel/le.','\\((x-3)^2\\): right 3'],
+  ['reflection','tükrözés','A grafikon átfordítása egy tengelyre.','\\(-x^2\\)'],
+  ['stretch','nyújtás','A grafikon keskenyebb vagy szélesebb lesz.','\\(2x^2\\)'],
+  ['square root function','négyzetgyökfüggvény','\\(f(x)=\\sqrt x\\), csak \\(x\\ge0\\)-ra.','\\(\\sqrt{x+1}-1\\)'],
+  ['domain','értelmezési tartomány','Azok az \\(x\\)-ek, ahol a kifejezés létezik.','\\(\\sqrt{x-1}\\): \\(x\\ge1\\)'],
+  ['range','értékkészlet','Az összes felvett függvényérték.','\\(x^2\\): \\(y\\ge0\\)'],
+ ]],
+ ['Egyenlőtlenség, intervallum',[
+  ['less than / greater than','kisebb / nagyobb','\\(<\\) és \\(>\\).',''],
+  ['less than or equal to','kisebb vagy egyenlő','\\(\\le\\); a határ is benne van.',''],
+  ['interval','intervallum','A számegyenes egy darabja.','\\([-2;\\,3]\\)'],
+  ['closed / open interval','zárt / nyílt intervallum','Zárt: végpont benne \\([\\ ]\\); nyílt: nincs benne \\((\\ )\\).','\\((2;\\,3)\\)'],
+  ['union','unió (egyesítés)','Két halmaz együtt: \\(\\cup\\).','\\((-3;-1)\\cup(2;3)\\)'],
+  ['sign chart','előjeltáblázat','Tényezőnként vizsgált előjelek intervallumonként.',''],
+  ['numerator / denominator','számláló / nevező','A tört felső / alsó része.','\\(\\frac{x^2-4}{x^2-x-6}\\)'],
+  ['rational inequality','törtes egyenlőtlenség','Ismeretlen a nevezőben is.','\\(\\frac{x-1}{x+2}\\ge0\\)'],
+  ['undefined','nem értelmezett','Pl. osztás nullával.','\\(\\frac{1}{x+2}\\): \\(x\\neq-2\\)'],
+  ['multiply by a negative number','negatív számmal szoroz','Ilyenkor a relációjel megfordul.','\\(-x>2\\Rightarrow x<-2\\)'],
+ ]],
+ ['Speciális egyenletek, rendszerek',[
+  ['degree','fokszám','A legmagasabb kitevő.','\\(x^6\\): sixth degree'],
+  ['biquadratic equation','negyedfokú (bikvadratikus) egyenlet','Csak \\(x^4\\) és \\(x^2\\) tag van benne.','\\(x^4-5x^2+4=0\\)'],
+  ['substitution (new variable)','új ismeretlen bevezetése','Pl. \\(t=x^2\\), így másodfokú lesz.','\\(t=x^3\\)'],
+  ['radical equation','gyökös (irracionális) egyenlet','Az ismeretlen gyökjel alatt van.','\\(\\sqrt{x-1}=x-3\\)'],
+  ['square both sides','négyzetre emeli mindkét oldalt','A gyök eltüntetése; hamis gyököt hozhat.',''],
+  ['extraneous root','hamis gyök','Az átalakítás során bejött, de az eredetit nem elégíti ki.',''],
+  ['condition / restriction','kikötés','Feltétel, amelynek a megoldásnak teljesülnie kell.','\\(x\\ge1\\)'],
+  ['system of equations','egyenletrendszer','Több egyenlet, amelynek egyszerre kell teljesülnie.',''],
+  ['substitution method','behelyettesítő módszer','Egyik ismeretlent kifejezzük és beírjuk a másikba.','\\(y=10-x\\)'],
+  ['elimination method','egyenlő együtthatók módszere','Az egyenletek összeadásával kiejtünk egy ismeretlent.',''],
+  ['homogeneous equation','homogén egyenlet','Minden tag azonos fokú; \\(\\tfrac xy\\)-ra visszavezethető.','\\(4x^2+4y^2=17xy\\)'],
+  ['ratio','arány','Két mennyiség hányadosa.','\\(x:y=4:1\\)'],
+ ]],
+ ['Szöveges feladatok',[
+  ['word problem','szöveges feladat','Szövegből kell egyenletet felírni.',''],
+  ['let x be …','legyen x …','Az ismeretlen jelölésének szokásos mondata.','Let \\(x\\) be the length.'],
+  ['area / perimeter','terület / kerület','Téglalap: \\(T=ab\\), \\(K=2(a+b)\\).',''],
+  ['length / width','hosszúság / szélesség','A téglalap oldalai.',''],
+  ['consecutive integers','egymást követő egész számok','\\(n\\) és \\(n+1\\).',''],
+  ['speed, distance, time','sebesség, út, idő','\\(s=v\\cdot t\\).',''],
+  ['rate of work','munkavégzés üteme','Egy óra alatt elvégzett rész: \\(\\tfrac1a\\).',''],
+  ['at least / at most','legalább / legfeljebb','\\(\\ge\\) / \\(\\le\\).',''],
+  ['twice / half','kétszer / fele','\\(2x\\) / \\(\\tfrac x2\\).',''],
+  ['exceeds by','… -val/-vel több','\\(x\\) exceeds \\(y\\) by 3: \\(x=y+3\\).',''],
+ ]],
+];
+document.getElementById('gloss').innerHTML=G.map(([t,rows])=>`<div class="group"><h3>${t}</h3><table class="stack"><thead><tr><th>English</th><th>Magyar</th><th>Jelentés</th><th>Példa</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('');
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" id="MathJax-script" async></script>
+</body>
+</html>
