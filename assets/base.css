@@ -101,3 +101,4 @@ svg.g text{font:500 13px Lexend,sans-serif}
 .kcard dd{margin:0}
 .kcard .see a{color:var(--blue);margin-right:12px;font-weight:500;cursor:pointer}
 .crumb{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.t.hist td:first-child{font-weight:400;background:none}.t.hist tr:first-child td{background:var(--tint);font-weight:500}
