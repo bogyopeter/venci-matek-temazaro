@@ -46,7 +46,7 @@ window.FORM=[
  steps:['Csúcspont teljes négyzettel.','Nyitás iránya az \\(a\\) előjeléből.','Zérushelyek a megoldóképletből (ha \\(D\\ge0\\)).','y-tengelymetszet: \\((0;\\,c)\\).','Plusz 1–2 pont a szimmetria alapján, értéktáblázattal.'],
  ex:'\\(-x^2-2x+3=-(x+1)^2+4\\): lefelé nyitott, a csúcs \\((-1;\\,4)\\), a zérushelyek \\(-3\\) és \\(1\\), az y-tengelymetszet \\(3\\).',
  trap:'Az értéktáblázat a csúcs körül legyen szimmetrikus, különben ferde lesz a rajz.'},
-{id:'plotting',t:'GR',en:'Solving by plotting',hu:'Grafikus megoldás',f:'f(x)=g(x)\\ \\Leftrightarrow\\ \\text{intersection points},\\qquad f(x)<g(x)\\ \\Leftrightarrow\\ f\\text{ below }g',
+{id:'plotting',t:'GR',en:'Solving by plotting',hu:'Grafikus megoldás',f:'f(x)=g(x)\\ \\Leftrightarrow\\ \\text{intersection points},\\qquad f(x)\\lt g(x)\\ \\Leftrightarrow\\ f\\text{ below }g',
  when:'Ha a feladat azt mondja: „solve by plotting”, vagy ha az egyenlet két oldala két ismert grafikon (parabola, egyenes, gyökfüggvény).',
  steps:['A bal oldal \\(f(x)\\), a jobb oldal \\(g(x)\\).','Ábrázold mindkettőt ugyanabban a koordináta-rendszerben.','Olvasd le a metszéspontok x-koordinátáit.','Egyenlőtlenségnél nézd meg, hol van \\(f\\) a \\(g\\) alatt vagy felett.','Ellenőrizz behelyettesítéssel.'],
  ex:'\\(x^2\\le x+2\\): a metszéspontok \\(x=-1\\) és \\(x=2\\), köztük a parabola az egyenes alatt van, tehát \\([-1;\\,2]\\).',
