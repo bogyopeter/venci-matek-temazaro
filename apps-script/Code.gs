@@ -21,7 +21,7 @@ function doPost(e) {
       String(d.quiz || '').slice(0, 60),
       Number(d.n) || 0,
       Number(d.ok) || 0,
-      '=IF(D' + r + '=0,0,E' + r + '/D' + r + ')',
+      '=IF(D' + r + '=0;0;E' + r + '/D' + r + ')',
       Math.round((Number(d.sec) || 0) / 6) / 10,
       String(d.topics || '').slice(0, 2000),
       String(d.wrong || '').slice(0, 5000)
